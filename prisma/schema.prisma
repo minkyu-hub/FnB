@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model Store {
+  id        Int       @id @default(autoincrement())
+  name      String
+  createdAt DateTime  @default(now())
+  sales     SalesEntry[]
+  expenses  ExpenseEntry[]
+  laborCosts LaborEntry[]
+}
+
+model SalesEntry {
+  id         Int      @id @default(autoincrement())
+  storeId    Int
+  store      Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  date       DateTime
+  cashSales  Float    @default(0)
+  cardSales  Float    @default(0)
+  memo       String?
+  createdAt  DateTime @default(now())
+
+  @@index([storeId, date])
+}
+
+model ExpenseEntry {
+  id        Int      @id @default(autoincrement())
+  storeId   Int
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  date      DateTime
+  vendor    String
+  category  String
+  amount    Float
+  memo      String?
+  createdAt DateTime @default(now())
+
+  @@index([storeId, date])
+}
+
+model LaborEntry {
+  id        Int      @id @default(autoincrement())
+  storeId   Int
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  date      DateTime
+  amount    Float
+  memo      String?
+  createdAt DateTime @default(now())
+
+  @@index([storeId, date])
+}
