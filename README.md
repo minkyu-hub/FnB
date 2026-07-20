@@ -20,6 +20,19 @@
 
 Next.js (App Router) + TypeScript + Tailwind CSS + Prisma + SQLite + Recharts
 
+## 앱으로 설치 (PWA)
+
+프로덕션 빌드(`npm run build && npm run start`)로 접속하면 PWA로 동작합니다.
+
+- **Android/Chrome**: 화면 하단 "설치하기" 배너를 누르거나 브라우저 메뉴의 "앱 설치"
+  선택
+- **iOS/Safari**: 공유 버튼(⎋) → "홈 화면에 추가"
+
+설치하면 홈 화면 아이콘으로 실행되고, 오프라인 상태에서는 마지막으로 방문한 화면이
+캐시에서 열립니다. 다만 매출/지출/인건비 데이터는 항상 서버에서 최신값을 가져오므로
+데이터 조회·저장에는 인터넷 연결이 필요합니다. (`npm run dev` 개발 서버에서는 서비스
+워커가 등록되지 않습니다.)
+
 ## 시작하기
 
 ```bash
